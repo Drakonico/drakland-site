@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Surfaces (Deep Slate-Obsidian — Dark Only) */
+  --color-canvas: #090d14;
+  --color-surface: #0f1623;
+  --color-surface-raised: #162032;
+
+  /* Structural Borders */
+  --color-border: #1e2c42;
+  --color-border-strong: #2c405e;
+
+  /* Ink Hierarchy (WCAG AA+ / AAA verified against canvas & surface) */
+  --color-ink: #eef4fc;
+  --color-ink-secondary: #a8b8d0;
+  --color-ink-muted: #7e93b0;
+
+  /* Brand & Functional Accents (Restrained Blue / Cyan / Gold) */
+  --color-accent-cyan: #38bdf8;
+  --color-accent-cyan-hover: #7dd3fc;
+  --color-accent-blue: #2563eb;
+  --color-accent-gold: #d4a853;
+
+  /* Subtle Tinted Fills */
+  --color-tint-cyan: rgb(56 189 248 / 0.1);
+  --color-tint-blue: rgb(37 99 235 / 0.14);
+  --color-tint-gold: rgb(212 168 83 / 0.1);
+
+  /* Layout & Rhythm */
+  --container-site: 68rem;
+}
+
+/* Cross-Document & Astro ClientRouter View Transitions (Animation 4) */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vt-main-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes vt-main-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vt-opacity-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-opacity-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  animation: vt-opacity-out 140ms ease-out both;
+}
+
+::view-transition-new(site-header) {
+  animation: vt-opacity-in 180ms ease-out both;
+}
+
+::view-transition-old(page-main) {
+  animation: vt-main-out 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-new(page-main) {
+  animation: vt-main-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-old(site-footer) {
+  animation: vt-opacity-out 180ms ease-out both;
+}
+
+::view-transition-new(site-footer) {
+  animation: vt-opacity-in 260ms ease-out both;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-border-strong) var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgb(56 189 248 / 0.25);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+}
+
+/* Faceted Crest Unfold & Crystal Light Shift (Animation 1 — 0 KB JS) */
+@keyframes crest-facet-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes atlas-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gold-trace-in {
+  from {
+    opacity: 0.25;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.crest-facet {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crest-facet-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: filter 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.crest-facet-1 {
+  --fx: 6px;
+  --fy: 5px;
+  animation-delay: 60ms;
+}
+
+.crest-facet-2 {
+  --fx: -6px;
+  --fy: 5px;
+  animation-delay: 100ms;
+}
+
+.crest-facet-3 {
+  --fx: 4px;
+  --fy: -5px;
+  animation-delay: 150ms;
+}
+
+.crest-facet-4 {
+  --fx: -4px;
+  --fy: -5px;
+  animation-delay: 180ms;
+}
+
+.crest-facet-5 {
+  --fx: 0px;
+  --fy: 7px;
+  animation-delay: 230ms;
+}
+
+.atlas-ring {
+  transform-origin: center;
+  animation: atlas-ring-in 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease-out;
+}
+
+.atlas-gold-trace {
+  transform-origin: center;
+  animation: gold-trace-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.atlas-gold-trace-left {
+  transform-origin: left;
+  animation: gold-trace-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+@media (hover: hover) {
+  .crest-stage:hover .atlas-ring {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+
+  .crest-stage:hover .crest-facet-1 {
+    filter: brightness(1.22);
+  }
+
+  .crest-stage:hover .crest-facet-2 {
+    filter: brightness(1.06);
+  }
+
+  .crest-stage:hover .crest-facet-3 {
+    filter: brightness(1.18);
+  }
+
+  .crest-stage:hover .crest-facet-4 {
+    filter: brightness(0.95);
+  }
+
+  .crest-stage:hover .crest-facet-5 {
+    filter: brightness(1.26);
+  }
+}
+
+/* CSS :has() Directory Spotlight (Animation 2 — 0 KB JS) */
+.atlas-item {
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease-out,
+    background-color 220ms ease-out;
+}
+
+@media (hover: hover) {
+  .atlas-spotlight:has(.atlas-item:hover) .atlas-item:not(:hover) {
+    opacity: 0.48;
+  }
+}
+
+.atlas-spotlight:has(.atlas-item:focus-visible)
+  .atlas-item:not(:focus-visible) {
+  opacity: 0.48;
+}
+
+/* Respect reduced motion across all Home & View Transition effects */
+@media (prefers-reduced-motion: reduce) {
+  .crest-facet,
+  .atlas-ring,
+  .atlas-gold-trace,
+  .atlas-gold-trace-left,
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header),
+  ::view-transition-old(page-main),
+  ::view-transition-new(page-main),
+  ::view-transition-old(site-footer),
+  ::view-transition-new(site-footer) {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .atlas-item {
+    transition-duration: 0.01ms !important;
+  }
+}

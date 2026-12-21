@@ -1,0 +1,249 @@
+---
+import DraklandMark from "./DraklandMark.astro";
+import Icon from "./Icon.astro";
+import { SITE_LINKS } from "../data/links";
+import type { Locale, LocaleContent } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+  content: LocaleContent;
+  currentPage: "home" | "about";
+  variant?: "full" | "compact";
+}
+
+const { locale, content, currentPage, variant = "full" } = Astro.props;
+const { footer, home, anchors, a11y } = content;
+const currentYear = new Date().getFullYear();
+const pagePath = currentPage === "about" ? "about/" : "";
+
+const professionalLabel = (id: string, defaultLabel: string) =>
+  id === "cv" ? footer.cvLabel : defaultLabel;
+
+const professionalHandle = (id: string, defaultHandle: string) =>
+  id === "cv" ? footer.cvHandle : defaultHandle;
+
+const communityLabel = (id: string, defaultLabel: string) =>
+  id === "discord" ? footer.discordLabel : defaultLabel;
+---
+
+{variant === "compact" ? (
+  <footer
+    transition:name="site-footer"
+    class="mt-auto border-t border-accent-gold/30 bg-surface/60"
+  >
+    <div class="mx-auto flex max-w-site flex-col items-start justify-between gap-4 px-5 py-8 sm:flex-row sm:items-center sm:px-8">
+      <div class="flex items-center gap-2.5 text-sm text-ink-secondary">
+        <DraklandMark size="sm" />
+        <span>
+          © {currentYear} {footer.copyright}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5">
+        <a
+          href={`/${locale}/about/#${anchors.contact}`}
+          class="group inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-accent-cyan-hover"
+        >
+          <span>{home.compactFooter.aboutContactLabel}</span>
+          <Icon
+            name="arrow-up-right"
+            size={14}
+            class="text-ink-muted transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-cyan-hover"
+          />
+        </a>
+
+        <nav
+          aria-label={a11y.languageSwitcher}
+          class="inline-flex items-center rounded-full border border-border bg-canvas p-0.5 font-mono text-xs"
+        >
+          <a
+            href={`/en/${pagePath}`}
+            hreflang="en"
+            aria-current={locale === "en" ? "page" : undefined}
+            class:list={[
+              "rounded-full px-2.5 py-1 transition-colors",
+              locale === "en"
+                ? "bg-surface-raised text-accent-cyan font-medium"
+                : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            EN
+          </a>
+          <a
+            href={`/es/${pagePath}`}
+            hreflang="es"
+            aria-current={locale === "es" ? "page" : undefined}
+            class:list={[
+              "rounded-full px-2.5 py-1 transition-colors",
+              locale === "es"
+                ? "bg-surface-raised text-accent-cyan font-medium"
+                : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            ES
+          </a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+) : (
+  <footer
+    id={anchors.contact}
+    transition:name="site-footer"
+    class="mt-auto scroll-mt-20 border-t border-accent-gold/30 bg-surface/60"
+  >
+    <div class="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-[clamp(1.625rem,2.6vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink text-balance">
+          {footer.heading}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[0.9375rem]">
+          {footer.subheading}
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
+        <div>
+          <h3 class="font-display text-sm font-semibold text-ink">
+            {footer.professionalHeading}
+          </h3>
+          <ul class="atlas-spotlight mt-4 divide-y divide-border border-y border-border">
+            {SITE_LINKS.professional.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  class="atlas-item group flex items-center justify-between gap-4 py-3.5 text-sm hover:text-accent-cyan-hover"
+                >
+                  <span class="flex items-center gap-3 text-ink group-hover:text-accent-cyan-hover">
+                    <Icon name={link.icon} size={16} class="text-accent-cyan" />
+                    <span class="font-medium">
+                      {professionalLabel(link.id, link.label)}
+                    </span>
+                  </span>
+                  <span class="flex items-center gap-2 font-mono text-xs text-ink-muted">
+                    <span class="truncate max-w-[14rem]">
+                      {professionalHandle(link.id, link.handle)}
+                    </span>
+                    {link.external && (
+                      <>
+                        <Icon
+                          name="arrow-up-right"
+                          size={13}
+                          class="text-ink-muted group-hover:text-accent-cyan-hover"
+                        />
+                        <span class="sr-only">{a11y.externalLinkSuffix}</span>
+                      </>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display text-sm font-semibold text-ink">
+            {footer.communityHeading}
+          </h3>
+          <ul class="atlas-spotlight mt-4 divide-y divide-border border-y border-border">
+            {SITE_LINKS.community.map((link) => (
+              <li>
+                {link.href ? (
+                  <a
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    class="atlas-item group flex items-center justify-between gap-4 py-3.5 text-sm hover:text-accent-gold"
+                  >
+                    <span class="flex items-center gap-3 text-ink group-hover:text-accent-gold">
+                      <Icon
+                        name={link.icon}
+                        size={16}
+                        class="text-accent-gold"
+                      />
+                      <span class="font-medium">
+                        {communityLabel(link.id, link.label)}
+                      </span>
+                    </span>
+                    <span class="flex items-center gap-2 font-mono text-xs text-ink-muted min-w-0">
+                      <span class="truncate max-w-[14rem]">{link.handle}</span>
+                      {link.external && (
+                        <>
+                          <Icon
+                            name="arrow-up-right"
+                            size={13}
+                            class="text-ink-muted group-hover:text-accent-gold"
+                          />
+                          <span class="sr-only">{a11y.externalLinkSuffix}</span>
+                        </>
+                      )}
+                    </span>
+                  </a>
+                ) : (
+                  <div class="atlas-item flex items-center justify-between gap-4 py-3.5 text-sm">
+                    <span class="flex items-center gap-3 text-ink">
+                      <Icon
+                        name={link.icon}
+                        size={16}
+                        class="text-accent-gold"
+                      />
+                      <span class="font-medium">
+                        {communityLabel(link.id, link.label)}
+                      </span>
+                    </span>
+                    <span class="font-mono text-xs text-ink-muted truncate max-w-[14rem]">
+                      {link.handle}
+                    </span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+        <div class="flex items-center gap-2.5 text-sm text-ink-secondary">
+          <DraklandMark size="sm" />
+          <span>
+            © {currentYear} {footer.copyright}
+          </span>
+        </div>
+
+        <nav
+          aria-label={a11y.languageSwitcher}
+          class="inline-flex items-center rounded-full border border-border bg-canvas p-0.5 font-mono text-xs"
+        >
+          <a
+            href={`/en/${pagePath}`}
+            hreflang="en"
+            aria-current={locale === "en" ? "page" : undefined}
+            class:list={[
+              "rounded-full px-2.5 py-1 transition-colors",
+              locale === "en"
+                ? "bg-surface-raised text-accent-cyan font-medium"
+                : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            EN
+          </a>
+          <a
+            href={`/es/${pagePath}`}
+            hreflang="es"
+            aria-current={locale === "es" ? "page" : undefined}
+            class:list={[
+              "rounded-full px-2.5 py-1 transition-colors",
+              locale === "es"
+                ? "bg-surface-raised text-accent-cyan font-medium"
+                : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            ES
+          </a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+)}

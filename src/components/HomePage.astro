@@ -1,0 +1,320 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import DraklandMark from "./DraklandMark.astro";
+import Icon from "./Icon.astro";
+import { CONTENT, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = CONTENT[locale];
+const { home, hero, anchors, a11y } = content;
+
+const aboutBase = `/${locale}/about/`;
+const contactHref = `${aboutBase}#${anchors.contact}`;
+
+const accentDotClass = {
+  cyan: "bg-accent-cyan",
+  blue: "bg-accent-blue",
+  gold: "bg-accent-gold",
+} as const;
+
+const accentHoverTextClass = {
+  cyan: "group-hover:text-accent-cyan",
+  blue: "group-hover:text-accent-cyan-hover",
+  gold: "group-hover:text-accent-gold",
+} as const;
+
+const accentHoverBorderClass = {
+  cyan: "hover:border-accent-cyan/45",
+  blue: "hover:border-accent-blue/50",
+  gold: "hover:border-accent-gold/45",
+} as const;
+---
+
+<Layout
+  locale={locale}
+  title={content.homeMeta.title}
+  description={content.homeMeta.description}
+  skipLabel={a11y.skipToContent}
+  pagePath=""
+>
+  <Header locale={locale} content={content} currentPage="home" />
+
+  <main id="main-content" transition:name="page-main" class="flex-1">
+    <!-- Centered Emblem Hero -->
+    <section
+      class="relative overflow-hidden"
+      style="background-image: radial-gradient(ellipse 58% 48% at 50% 24%, rgb(37 99 235 / 0.14), rgb(56 189 248 / 0.04) 48%, transparent 74%);"
+    >
+      <div class="mx-auto flex max-w-site flex-col items-center px-5 pt-10 pb-16 text-center sm:px-8 sm:pt-14 sm:pb-20">
+        <!-- Crest Stage with Compass Rose Rings (Animation 1) -->
+        <div class="crest-stage relative flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80">
+          <svg
+            viewBox="0 0 240 240"
+            fill="none"
+            aria-hidden="true"
+            class="atlas-ring pointer-events-none absolute inset-0 h-full w-full"
+          >
+            <!-- Diagonal compass rays -->
+            <line
+              x1="38"
+              y1="38"
+              x2="202"
+              y2="202"
+              stroke="#1e2c42"
+              stroke-width="0.9"
+            />
+            <line
+              x1="202"
+              y1="38"
+              x2="38"
+              y2="202"
+              stroke="#1e2c42"
+              stroke-width="0.9"
+            />
+
+            <!-- Concentric architectural compass rings -->
+            <circle
+              cx="120"
+              cy="120"
+              r="88"
+              stroke="#243652"
+              stroke-width="1"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r="76"
+              stroke="#243652"
+              stroke-width="1"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r="82"
+              stroke="#30486c"
+              stroke-width="5"
+              stroke-dasharray="1.2 6.8"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r="68"
+              stroke="#d4a853"
+              stroke-opacity="0.3"
+              stroke-width="1"
+            />
+
+            <!-- Tapered cardinal compass needles (N / S / E / W) -->
+            <polygon
+              points="120,6 126,120 120,120"
+              fill="#2c405e"
+              fill-opacity="0.55"
+            />
+            <polygon
+              points="120,6 114,120 120,120"
+              fill="#1e2c42"
+              fill-opacity="0.45"
+            />
+            <polygon
+              points="120,234 126,120 120,120"
+              fill="#1e2c42"
+              fill-opacity="0.45"
+            />
+            <polygon
+              points="120,234 114,120 120,120"
+              fill="#2c405e"
+              fill-opacity="0.55"
+            />
+            <polygon
+              points="6,120 120,114 120,120"
+              fill="#2c405e"
+              fill-opacity="0.55"
+            />
+            <polygon
+              points="6,120 120,126 120,120"
+              fill="#1e2c42"
+              fill-opacity="0.45"
+            />
+            <polygon
+              points="234,120 120,114 120,120"
+              fill="#1e2c42"
+              fill-opacity="0.45"
+            />
+            <polygon
+              points="234,120 120,126 120,120"
+              fill="#2c405e"
+              fill-opacity="0.55"
+            />
+          </svg>
+
+          <DraklandMark
+            size="hero"
+            animated
+            class="relative z-10 h-40 w-40 sm:h-48 sm:w-48"
+          />
+        </div>
+
+        <h1 class="mt-5 font-display text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink text-balance">
+          {home.hero.title}
+        </h1>
+
+        <p class="mt-3 font-display text-lg font-medium leading-snug text-accent-cyan sm:text-xl text-balance">
+          {home.hero.subtitle}
+        </p>
+
+        <p class="mx-auto mt-5 max-w-[58ch] text-base leading-[1.68] text-ink-secondary sm:text-[1.0625rem]">
+          {home.hero.summary}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={aboutBase}
+            class="inline-flex items-center gap-2 rounded-lg bg-accent-cyan px-5 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-cyan-hover"
+          >
+            <span>{home.hero.primaryCta}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+
+          <a
+            href={contactHref}
+            class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-border-strong hover:bg-surface-raised"
+          >
+            <Icon name="mail" size={16} />
+            <span>{home.hero.secondaryCta}</span>
+          </a>
+        </div>
+
+        <div
+          class="atlas-gold-trace mx-auto mt-10 h-px w-32 bg-accent-gold/50"
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+
+    <!-- Centered Live Portal Dock: About Me -->
+    <section class="border-t border-accent-gold/30">
+      <div class="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-20">
+        <div class="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border bg-surface">
+          <div class="flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
+            <div class="max-w-xl">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink text-balance">
+                  {home.featuredAbout.heading}
+                </h2>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-tint-cyan px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-cyan">
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-accent-cyan"
+                    aria-hidden="true"
+                  />
+                  {home.featuredAbout.liveBadge}
+                </span>
+              </div>
+
+              <p class="mt-3 text-sm leading-[1.68] text-ink-secondary sm:text-[0.9375rem]">
+                {home.featuredAbout.summary}
+              </p>
+            </div>
+
+            <a
+              href={aboutBase}
+              class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-border-strong bg-surface-raised px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan-hover"
+            >
+              <span>{home.featuredAbout.ctaLabel}</span>
+              <Icon name="arrow-up-right" size={14} class="text-ink-muted" />
+            </a>
+          </div>
+
+          <nav
+            aria-label={a11y.homeShortcutsNav}
+            class="border-t border-border"
+          >
+            <div class="atlas-spotlight grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+              {hero.jumpItems.map((item) => (
+                <a
+                  href={`${aboutBase}${item.href}`}
+                  class="atlas-item group flex h-full flex-col gap-3 bg-canvas/35 p-5 hover:bg-surface-raised sm:p-6"
+                >
+                  <div class="flex items-start justify-between gap-2.5">
+                    <div class="flex items-start gap-2.5">
+                      <span
+                        class={`mt-2 h-2 w-2 shrink-0 rounded-full ${accentDotClass[item.accent]}`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        class={`font-display text-[0.9375rem] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors ${accentHoverTextClass[item.accent]}`}
+                      >
+                        {item.label}
+                      </span>
+                    </div>
+                    <Icon
+                      name="arrow-up-right"
+                      size={15}
+                      class={`mt-0.5 shrink-0 text-ink-muted transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${accentHoverTextClass[item.accent]}`}
+                    />
+                  </div>
+
+                  <p class="pl-[1.125rem] text-sm leading-relaxed text-ink-secondary">
+                    {item.description}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Centered Realm Atlas: 2x2 Upcoming Spaces -->
+    <section class="border-t border-accent-gold/30">
+      <div class="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-[clamp(1.625rem,2.8vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink text-balance">
+            {home.spaces.heading}
+          </h2>
+          <p class="mt-3 text-sm leading-[1.68] text-ink-secondary sm:text-[0.9375rem]">
+            {home.spaces.summary}
+          </p>
+        </div>
+
+        <ul class="atlas-spotlight mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
+          {home.spaces.items.map((space) => (
+            <li
+              tabindex="0"
+              class={`atlas-item flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface/80 p-6 outline-none hover:bg-surface ${accentHoverBorderClass[space.accent]}`}
+            >
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="flex items-start gap-2.5 font-display text-base font-semibold leading-snug text-ink">
+                  <span
+                    class={`mt-[0.42rem] h-2 w-2 shrink-0 rounded-full ${accentDotClass[space.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span>{space.title}</span>
+                </h3>
+                <span class="shrink-0 rounded-full border border-border bg-canvas px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink-muted">
+                  {home.spaces.upcomingBadge}
+                </span>
+              </div>
+
+              <p class="text-sm leading-[1.68] text-ink-secondary sm:text-[0.9375rem]">
+                {space.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer
+    locale={locale}
+    content={content}
+    currentPage="home"
+    variant="compact"
+  />
+</Layout>

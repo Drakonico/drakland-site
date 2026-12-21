@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from "astro:transitions";
+import spaceGrotesk600 from "@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2?url";
+import spaceGrotesk500 from "@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2?url";
+import ibmPlexSans400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import ibmPlexSans500 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url";
+import ibmPlexMono400 from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import type { Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  skipLabel: string;
+  pagePath?: "" | "about/";
+}
+
+const { locale, title, description, skipLabel, pagePath = "" } = Astro.props;
+const preloadFonts = [
+  spaceGrotesk600,
+  spaceGrotesk500,
+  ibmPlexSans400,
+  ibmPlexSans500,
+  ibmPlexMono400,
+];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preloadFonts.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090d14" />
+    <link rel="alternate" hreflang="en" href={`/en/${pagePath}`} />
+    <link rel="alternate" hreflang="es" href={`/es/${pagePath}`} />
+    <link rel="alternate" hreflang="x-default" href={`/en/${pagePath}`} />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-ink font-sans antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent-cyan focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-canvas focus:outline-none"
+    >
+      {skipLabel}
+    </a>
+    <slot />
+  </body>
+</html>

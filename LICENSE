@@ -1,0 +1,99 @@
+Copyright (c) 2026 Iván Serrano (Drakonico)
+
+This repository uses a split license separating:
+  1. Original source code (MIT License)
+  2. Original personal content and visual assets (All Rights Reserved)
+  3. Personal identity, contact links, and non-endorsement notice
+  4. Third-party materials and public knowledge (not claimed by the author)
+
+================================================================================
+1. Source Code — MIT License
+================================================================================
+
+Except for the materials described in Sections 2, 3, and 4 below, the original
+source code authored for this website — including layouts, component templates
+(including generic UI icon markup in `src/components/Icon.astro`, excluding
+third-party brand marks), stylesheets, client scripts, and build configuration
+— is licensed under the MIT License:
+
+MIT License
+
+Copyright (c) 2026 Iván Serrano (Drakonico)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. Original Personal Content & Visual Assets — All Rights Reserved
+================================================================================
+
+To the extent protected by applicable copyright law, the following original
+materials created or owned by Iván Serrano (Drakonico), both present and future,
+are NOT covered by the MIT License and remain All Rights Reserved:
+
+- Original written text, prose, and translations (including the original prose
+  in `src/data/i18n.ts` and any future written pages, articles, or posts),
+  excluding underlying public facts, general technical terminology, and
+  third-party product or platform names.
+- Original personal images, photographs, illustrations, emblems, and custom SVGs
+  created or owned by Iván Serrano (Drakonico) (including `public/favicon.svg`,
+  `src/components/DraklandMark.astro`, and any future personal visual assets,
+  strictly to the extent of his rights therein), excluding generic UI icons and
+  third-party logos or marks.
+
+Except as permitted by applicable law (such as fair use, quotation, or other
+statutory exceptions), these materials may not be copied, reproduced,
+redistributed, modified, or republished without prior written permission from
+the copyright holder.
+
+================================================================================
+3. Personal Identity, Contact Links & Non-Endorsement
+================================================================================
+
+This section is a non-endorsement and identity notice, not a copyright claim
+over names, URLs, or facts. Nothing in the MIT License grants permission to use
+Iván Serrano's name, alias ("Drakonico"), domain name ("Drakland"), handles, or
+personal contact links (including those in `src/data/links.ts`) in any way that
+implies affiliation, sponsorship, endorsement, or impersonation.
+
+If you reuse the MIT-licensed source code for your own site, please replace
+these personal details, links, and metadata with your own.
+
+================================================================================
+4. Third-Party Materials & Public Knowledge
+================================================================================
+
+Nothing in this license claims copyright, ownership, or authorship over any
+material not created by Iván Serrano (Drakonico):
+
+- Third-party packages and frameworks (such as Astro and Tailwind CSS) and
+  bundled web fonts (`Space Grotesk`, `IBM Plex Sans`, and `IBM Plex Mono`,
+  distributed via Fontsource under the SIL Open Font License, Version 1.1)
+  remain the property of their respective copyright holders and are governed by
+  their own licenses.
+- Third-party product names, platform names, brand icons/logos, and trademarks
+  (such as AWS, Amazon EKS, Amazon ECS, Fargate, Kubernetes, Docker, Helm,
+  Terraform, ArgoCD, Prometheus, Grafana, OpenTelemetry, Python, Bash, LinkedIn,
+  GitHub, Bluesky, Telegram, Discord, Steam, and VRChat) remain the property of
+  their respective owners. Their mention or depiction does not imply
+  affiliation or endorsement.
+- Any future third-party or commissioned artwork included in this repository
+  whose copyright remains with its creator continues to belong solely to that
+  creator and is not transferred or licensed here unless explicitly stated.
+- Public facts, ideas, concepts, and general technical knowledge are not
+  claimed under copyright.

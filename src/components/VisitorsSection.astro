@@ -1,0 +1,146 @@
+---
+import DraklandMark from "./DraklandMark.astro";
+import Icon from "./Icon.astro";
+import { SITE_LINKS } from "../data/links";
+import type { LocaleContent } from "../data/i18n";
+
+interface Props {
+  content: LocaleContent;
+}
+
+const { content } = Astro.props;
+const { visitors, anchors, a11y } = content;
+const communityLinks = SITE_LINKS.community;
+---
+
+<section
+  id={anchors.visitors}
+  class="scroll-mt-20 border-t border-accent-gold/30"
+>
+  <div class="mx-auto grid max-w-site grid-cols-1 gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:gap-16">
+    <div class="lg:sticky lg:top-24 lg:self-start">
+      <h2 class="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink text-balance">
+        {visitors.heading}
+      </h2>
+
+      <p class="mt-4 max-w-[65ch] text-sm leading-[1.68] text-ink-secondary sm:text-[0.9375rem]">
+        {visitors.summary}
+      </p>
+
+      <figure class="mt-8 flex flex-col items-start gap-4 rounded-xl border border-accent-gold/25 bg-surface p-6">
+        <div class="crest-stage flex w-full items-center justify-center rounded-lg bg-canvas/70 py-6">
+          <div class="relative flex h-40 w-40 items-center justify-center">
+            <svg
+              viewBox="0 0 180 180"
+              fill="none"
+              aria-hidden="true"
+              class="atlas-ring pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <circle
+                cx="90"
+                cy="90"
+                r="82"
+                stroke="#243652"
+                stroke-width="1"
+              />
+              <circle
+                cx="90"
+                cy="90"
+                r="76"
+                stroke="#30486c"
+                stroke-width="4"
+                stroke-dasharray="1.2 6.5"
+              />
+              <circle
+                cx="90"
+                cy="90"
+                r="66"
+                stroke="#d4a853"
+                stroke-opacity="0.3"
+                stroke-width="1"
+              />
+            </svg>
+            <DraklandMark size="lg" animated class="relative z-10 h-28 w-28" />
+          </div>
+        </div>
+        <figcaption class="font-mono text-xs text-ink-muted">
+          {visitors.emblemCaption}
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="space-y-12">
+      <div>
+        <h3 class="font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+          {visitors.interestsHeading}
+        </h3>
+
+        <div class="mt-4 divide-y divide-border border-y border-border">
+          {visitors.interests.map((interest) => (
+            <div class="grid grid-cols-1 gap-2.5 py-6 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:gap-6">
+              <div class="flex flex-col items-start gap-2">
+                <h4 class="font-display text-base font-semibold leading-snug text-ink">
+                  {interest.title}
+                </h4>
+                {interest.tag && (
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-tint-gold px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-gold">
+                    <span
+                      class="h-1.5 w-1.5 rounded-full bg-accent-gold"
+                      aria-hidden="true"
+                    />
+                    {interest.tag}
+                  </span>
+                )}
+              </div>
+              <p class="max-w-[65ch] text-sm leading-[1.68] text-ink-secondary sm:text-[0.9375rem]">
+                {interest.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+          {visitors.communityLinksHeading}
+        </h3>
+
+        <ul class="atlas-spotlight mt-4 flex flex-wrap gap-2.5">
+          {communityLinks.map((link) => (
+            <li>
+              {link.href ? (
+                <a
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  class="atlas-item inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm text-ink hover:border-accent-gold/50 hover:bg-surface-raised"
+                >
+                  <Icon name={link.icon} size={16} class="text-accent-gold" />
+                  <span>{link.label}</span>
+                  {link.external && (
+                    <>
+                      <Icon
+                        name="arrow-up-right"
+                        size={14}
+                        class="text-ink-muted"
+                      />
+                      <span class="sr-only">{a11y.externalLinkSuffix}</span>
+                    </>
+                  )}
+                </a>
+              ) : (
+                <span class="atlas-item inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm text-ink">
+                  <Icon name={link.icon} size={16} class="text-accent-gold" />
+                  <span>{link.label}</span>
+                  <span class="font-mono text-xs text-ink-muted">
+                    {link.handle}
+                  </span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

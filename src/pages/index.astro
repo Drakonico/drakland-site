@@ -1,0 +1,61 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import DraklandMark from "../components/DraklandMark.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#090d14" />
+    <meta
+      name="description"
+      content="Drakland — personal site of Iván Serrano (Drakonico). Choose English or Español."
+    />
+    <meta http-equiv="refresh" content="0;url=/en/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="alternate" hreflang="x-default" href="/en/" />
+    <title>Drakland — Iván Serrano · Drakonico</title>
+    <script is:inline>
+      (function () {
+        const lang = (navigator.language || "").toLowerCase();
+        const target = lang.indexOf("es") === 0 ? "/es/" : "/en/";
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-canvas px-5 text-ink font-sans antialiased">
+    <main class="w-full max-w-md rounded-xl border border-border bg-surface p-8 text-center">
+      <div class="flex justify-center">
+        <DraklandMark size="lg" />
+      </div>
+      <h1 class="mt-6 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+        Drakland
+      </h1>
+      <p class="mt-2 text-sm text-ink-secondary">
+        Iván Serrano · Drakonico — Select your language / Selecciona tu idioma
+      </p>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <a
+          href="/en/"
+          hreflang="en"
+          class="rounded-lg bg-accent-cyan px-4 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-cyan-hover"
+        >
+          English
+        </a>
+        <a
+          href="/es/"
+          hreflang="es"
+          class="rounded-lg border border-border-strong bg-surface-raised px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent-cyan/60"
+        >
+          Español
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

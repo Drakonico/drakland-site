@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import RecruitersSection from "./RecruitersSection.astro";
+import PeersSection from "./PeersSection.astro";
+import VisitorsSection from "./VisitorsSection.astro";
+import Footer from "./Footer.astro";
+import { CONTENT, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = CONTENT[locale];
+---
+
+<Layout
+  locale={locale}
+  title={content.aboutMeta.title}
+  description={content.aboutMeta.description}
+  skipLabel={content.a11y.skipToContent}
+  pagePath="about/"
+>
+  <Header locale={locale} content={content} currentPage="about" />
+  <main id="main-content" transition:name="page-main" class="flex-1">
+    <Hero content={content} />
+    <RecruitersSection content={content} />
+    <PeersSection content={content} />
+    <VisitorsSection content={content} />
+  </main>
+  <Footer
+    locale={locale}
+    content={content}
+    currentPage="about"
+    variant="full"
+  />
+</Layout>
