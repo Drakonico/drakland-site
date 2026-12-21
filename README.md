@@ -169,7 +169,11 @@ One-time repository setup in GitHub:
   - `feat:` → minor release (`0.0.1` → `0.1.0`)
   - `BREAKING CHANGE:` in footer or `feat!:` / `fix!:` → major release (`0.x.y` → `1.0.0`)
 - **What it publishes:** generates/updates `CHANGELOG.md`, bumps `package.json` and `package-lock.json` (with `"private": true` and `npmPublish: false` so nothing is published to npm), commits them back to the triggering branch with `[skip ci]`, and creates a GitHub Release with generated notes.
-- **Note on branch protection:** if you enable strict PR-only branch protection or rulesets on `master`, GitHub's default `GITHUB_TOKEN` will be blocked from pushing the release commit directly. In that case, allow the GitHub Actions bypass actor or use a dedicated GitHub App / fine-grained token secret for the release workflow.
+- **GitHub App setup (required for `release.yml`):**
+  1. Create a GitHub App with Webhook disabled and repository permissions: **Contents: Read and write**, **Issues: Read and write**, **Pull requests: Read and write** (plus **Metadata: Read-only**).
+  2. Install the App on this repository.
+  3. Add two repository Actions secrets: `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY`.
+  4. Add the GitHub App to the **Bypass list** in any `master` / `develop` branch or `v*` tag rulesets so it can push release commits, tags, and GitHub Releases directly.
 
 ## License
 
