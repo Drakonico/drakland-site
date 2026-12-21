@@ -5,7 +5,8 @@ env:
 
 on:
   pull_request:
-    branches: ["master"]
+    branches: ["master", "develop"]
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch: {}
   workflow_call:
     inputs:
@@ -33,6 +34,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -42,6 +45,16 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Validate Conventional Commits
+        if: github.event_name == 'pull_request'
+        run: npx --no -- commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+
+      - name: Validate Pull Request title (Conventional Commits)
+        if: github.event_name == 'pull_request' && github.base_ref == 'master'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx --no -- commitlint --verbose
 
       - name: Check formatting
         run: npm run format:check

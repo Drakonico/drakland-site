@@ -5,7 +5,7 @@ PORT ?= 4321
 NPM ?= npm
 PRE_COMMIT ?= pre-commit
 
-.PHONY: help setup install hooks dev build preview format format-check lint check health verify pre-commit clean
+.PHONY: help setup install hooks dev build preview format format-check lint check health verify pre-commit release-dry-run clean
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -22,6 +22,7 @@ hooks: ## Install local pre-commit Git hooks
 		exit 1; \
 	fi
 	$(PRE_COMMIT) install
+	$(PRE_COMMIT) install --hook-type commit-msg
 
 dev: ## Start local Astro dev server (override HOST/PORT as needed)
 	$(NPM) run dev -- --host $(HOST) --port $(PORT)
@@ -57,6 +58,9 @@ pre-commit: ## Run all pre-commit hooks across all files
 		exit 1; \
 	fi
 	$(PRE_COMMIT) run --all-files
+
+release-dry-run: ## Preview the next semantic-release version and notes locally
+	$(NPM) run release:dry-run
 
 clean: ## Remove generated ./dist/ and ./.astro/ directories
 	rm -rf dist .astro
