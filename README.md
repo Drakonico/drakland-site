@@ -37,7 +37,8 @@ The header and footer `EN | ES` switchers preserve the current page (`/en/` ↔ 
 ```text
 .
 ├── .github/workflows/
-│   └── pages.yml             # CI checks & GitHub Pages deployment
+│   ├── pages.yml             # GitHub Pages deployment (calls verify.yml)
+│   └── verify.yml            # Reusable CI health, lint, check, and build workflow
 ├── .pre-commit-config.yaml   # Local pre-commit hooks matching CI verify checks
 ├── .prettierrc.mjs           # Prettier formatting config (with Astro plugin)
 ├── astro.config.mjs          # Static output, i18n config, @tailwindcss/vite
@@ -138,10 +139,10 @@ Run `npm run build` and deploy the contents of `dist/` to any static file host, 
 
 ### GitHub Pages (CI/CD)
 
-[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) automates quality checks and deployment:
+CI checks and deployment are split into two workflows under `.github/workflows/`:
 
-- **On pull requests and pushes to `master`:** runs `format:check`, `lint`, `check`, `build`, and `health`.
-- **On pushes to `master` (or manual dispatch):** uploads `./dist/` and deploys to GitHub Pages after all checks pass.
+- **[`verify.yml`](./.github/workflows/verify.yml):** runs `format:check`, `lint`, `check`, `build`, and `health` on pull requests to `master` and manual dispatch, and is reused by `pages.yml` via `workflow_call`.
+- **[`pages.yml`](./.github/workflows/pages.yml):** runs on pushes to `master` and manual dispatch, calls `verify.yml` with `upload-pages-artifact: true`, and deploys `./dist/` to GitHub Pages once all checks pass.
 
 One-time repository setup in GitHub:
 
