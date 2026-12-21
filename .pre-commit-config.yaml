@@ -33,3 +33,10 @@ repos:
         entry: npm run health
         language: system
         pass_filenames: false
+
+      - id: commitlint
+        name: Validate Conventional Commit message
+        entry: npx --no -- commitlint --edit
+        language: system
+        stages: [commit-msg]
+        always_run: true
