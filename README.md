@@ -1,10 +1,24 @@
 # Drakland
 
-Frontend for the personal domain of **Iván Serrano (`Drakonico`)** — a static, host-agnostic, bilingual (`EN` / `ES`) website built with **Astro 7** and **Tailwind CSS v4**.
+<p align="center">
+  <a href="https://github.com/Drakonico/drakland-site/actions/workflows/pages.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/Drakonico/drakland-site/pages.yml?branch=master&logo=githubactions&logoColor=white&label=Pages" alt="Pages" /></a>
+  <a href="https://github.com/Drakonico/drakland-site/actions/workflows/verify.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/Drakonico/drakland-site/verify.yml?branch=master&logo=githubactions&logoColor=white&label=Linter%20(master)" alt="Linter (master)" /></a>
+  <a href="https://github.com/Drakonico/drakland-site/actions/workflows/verify.yml?query=branch%3Adevelop"><img src="https://img.shields.io/github/actions/workflow/status/Drakonico/drakland-site/verify.yml?branch=develop&logo=githubactions&logoColor=white&label=Linter%20(develop)" alt="Linter (develop)" /></a>
+</p>
 
-- **Iván Serrano**: real name (professional Senior DevOps / AWS identity).
-- **Drakonico**: online alias and blue-and-white dragon fursona.
-- **Drakland**: personal domain and site name (not a commercial brand or service provider).
+<p align="center">
+  <a href="https://github.com/Drakonico/drakland-site/releases/latest"><img src="https://img.shields.io/github/v/release/Drakonico/drakland-site?label=release&color=38bdf8" alt="Latest Release" /></a>
+  <a href="https://github.com/Drakonico/drakland-site/releases"><img src="https://img.shields.io/github/v/release/Drakonico/drakland-site?include_prereleases&label=snapshot&color=d4a853" alt="Latest Snapshot" /></a>
+  <a href="https://github.com/semantic-release/semantic-release"><img src="https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release" alt="semantic-release: conventionalcommits" /></a>
+</p>
+
+<p align="center">
+  <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" alt="Astro 7" /></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT%20code%20%7C%20ARR%20content-2563eb" alt="License: MIT code | ARR content" /></a>
+</p>
+
+Static, host-agnostic, bilingual (`EN` / `ES`) frontend for **Drakland**, built with **Astro 7** and **Tailwind CSS v4**.
 
 ## Routes & Localization
 
@@ -15,7 +29,7 @@ Configured with Astro's built-in static i18n (`prefixDefaultLocale: true`, `redi
 | `/`          | Static locale router: redirects `es*` browsers to `/es/` and others to `/en/`, with a `<meta http-equiv="refresh">` and visible no-JS fallback links. |
 | `/en/`       | **Drakland Home** (English) — centered dragon-shield emblem, portal dock to _About Me_, upcoming spaces directory, and compact footer.                |
 | `/es/`       | **Drakland Home** (Spanish) — mirrored layout and content.                                                                                            |
-| `/en/about/` | **About Me** (English) — _For Recruiters_, _For Peers & Collaborators_, _Beyond Work — Drakonico_, and the full _Links & Contact_ directory.          |
+| `/en/about/` | **About Me** (English) — _For Recruiters_, _For Peers & Collaborators_, _Beyond Work_, and the full _Links & Contact_ directory.                      |
 | `/es/about/` | **About Me** (Spanish) — mirrored layout and content.                                                                                                 |
 
 The header and footer `EN | ES` switchers preserve the current page (`/en/` ↔ `/es/`, `/en/about/` ↔ `/es/about/`), and every page emits matching `hreflang` alternates (`en`, `es`, `x-default`).
@@ -63,8 +77,8 @@ The header and footer `EN | ES` switchers preserve the current page (`/en/` ↔ 
     │   ├── HomePage.astro    # Centered Emblem & Realm Atlas Home page
     │   ├── Icon.astro        # Consistent 1.6px-stroke inline SVG icon set
     │   ├── PeersSection.astro# Technical focus & 3-row Daily Stack
-    │   ├── RecruitersSection.astro # Role summary, NDA-safe sectors, languages
-    │   └── VisitorsSection.astro   # Beyond Work — Drakonico, RPGs, VR
+    │   ├── RecruitersSection.astro # Experience summary, sectors, and languages
+    │   └── VisitorsSection.astro   # Personal interests & community section
     ├── data/
     │   ├── i18n.ts           # Typed EN / ES copy, anchors, and upcoming spaces
     │   └── links.ts          # Centralized professional & community links
@@ -86,7 +100,7 @@ The header and footer `EN | ES` switchers preserve the current page (`/en/` ↔ 
 ## Editing Content & Expanding
 
 - **Copy & translations**: Edit `src/data/i18n.ts` (`CONTENT.en` and `CONTENT.es`).
-- **Contact & social links**: Edit `src/data/links.ts`. Phone number and private email are intentionally omitted, and no CV PDF is hosted (CV is offered on request via LinkedIn).
+- **Contact & social links**: Edit `src/data/links.ts`.
 - **Adding a new page**: Create symmetrical routes under `src/pages/en/<slug>/index.astro` and `src/pages/es/<slug>/index.astro`, pass `pagePath="<slug>/"` to `Layout.astro`, update `nav` / `Header.astro` and `Footer.astro` as needed, and switch its status inside `home.spaces.items` in `src/data/i18n.ts`.
 
 ## Prerequisites & Commands
@@ -155,7 +169,7 @@ One-time repository setup in GitHub:
 
 1. Open **Settings → Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. _(Optional)_ Configure your custom domain (e.g., `drakland.com`) in **Settings → Pages → Custom domain** and enforce HTTPS once DNS propagates.
+3. _(Optional)_ Configure your custom domain in **Settings → Pages → Custom domain** and enforce HTTPS once DNS propagates.
 
 ### Automated Releases & Changelog
 
@@ -174,6 +188,34 @@ One-time repository setup in GitHub:
   2. Install the App on this repository.
   3. Add two repository Actions secrets: `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY`.
   4. Add the GitHub App to the **Bypass list** in any `master` / `develop` branch or `v*` tag rulesets so it can push release commits, tags, and GitHub Releases directly.
+
+## Contributing
+
+Bug fixes, accessibility or performance improvements, translation corrections, and tooling updates are welcome. If you want to propose changes to personal copy or visual assets, please open an issue first to discuss it.
+
+### Local Setup
+
+1. Fork and clone the repository.
+2. Ensure **Node.js `>= 22.23.4`** is installed.
+3. Run `make setup` (or run `npm install`, `pre-commit install`, and `pre-commit install --hook-type commit-msg`).
+
+### Branching & Pull Requests
+
+- Branch off **`develop`** and open pull requests targeting **`develop`**. Merges into `develop` automatically publish snapshot pre-releases (`vX.Y.Z-snapshot.N`).
+- **`master`** receives stable releases (`vX.Y.Z`) and deploys directly to GitHub Pages.
+
+### Commit & PR Conventions
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `ci:`):
+
+- Enforced locally by the `commit-msg` hook (`commitlint`).
+- Enforced in CI on all PR commits, and on **PR titles** for pull requests targeting `master`.
+
+### Before Opening a PR
+
+1. Run `make verify` (`format:check`, `lint`, `check`, `build`, and `health`) and make sure everything passes cleanly.
+2. Keep the output 100% static and host-agnostic (`output: "static"` — no server adapters, Server Islands, or Actions).
+3. Keep `EN` and `ES` routes and copy in sync whenever updating pages or text.
 
 ## License
 
