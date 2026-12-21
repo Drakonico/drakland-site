@@ -148,7 +148,7 @@ Run `npm run build` and deploy the contents of `dist/` to any static file host, 
 
 CI checks and deployment are split into two workflows under `.github/workflows/`:
 
-- **[`verify.yml`](./.github/workflows/verify.yml):** runs `format:check`, `lint`, `check`, `build`, and `health` on pull requests to `master` and `develop` and manual dispatch, and is reused by `pages.yml` and `release.yml` via `workflow_call`.
+- **[`verify.yml`](./.github/workflows/verify.yml):** runs `format:check`, `lint`, `check`, `build`, and `health` (plus `commitlint` on PR commits, and on PR titles targeting `master`) on pull requests to `master` and `develop` and manual dispatch, and is reused by `pages.yml` and `release.yml` via `workflow_call`.
 - **[`pages.yml`](./.github/workflows/pages.yml):** runs on pushes to `master` and manual dispatch, calls `verify.yml` with `upload-pages-artifact: true`, and deploys `./dist/` to GitHub Pages once all checks pass.
 
 One-time repository setup in GitHub:
